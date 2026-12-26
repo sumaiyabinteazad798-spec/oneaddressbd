@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>এক ঠিকানা (OneAddressBD) | যাচাইকৃত পাইকারি ও খুচরা মার্কেটপ্লেস</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      background-color: #ffffff;
+      color: #1f2937;
+    }
+    .gb-orange { background-color: #f58220; }
+    .gb-orange-text { color: #f58220; }
+    .gb-orange-border { border-color: #f58220; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-6 antialiased">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-[#14532d] text-white text-[11px] sm:text-xs py-1.5 px-3 text-center font-medium">
+    দেশের সব পাইকারি ব্যবসায়ী ও কারিগরের জন্য বিশ্বস্ত মাধ্যম — আনাচে-কানাচের আসল পণ্যের খোঁজ ও নিরাপদ লেনদেন
+  </div>
+
+  <!-- Clean White Top Header (Ghorer Bazar Style) -->
+  <header class="bg-white border-b border-stone-200 sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <button onclick="openMenuModal()" class="p-2 -ml-2 text-stone-700 hover:text-[#f58220] cursor-pointer" aria-label="Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h14"/></svg>
+      </button>
+
+      <button onclick="showHome()" class="flex items-center gap-2 cursor-pointer">
+        <div class="w-9 h-9 rounded-lg border-2 border-[#f58220] flex items-center justify-center text-[#f58220] font-bold text-lg">
+          এ
+        </div>
+        <div class="text-left leading-none">
+          <div class="text-sm sm:text-base font-bold text-stone-900">এক ঠিকানা</div>
+          <div class="text-[10px] font-bold tracking-wider text-[#f58220]">ONEADDRESSBD</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5">
+        <button id="langToggleBtn" onclick="toggleLang()" class="px-2.5 py-1 rounded-full border border-[#f58220] text-[#f58220] hover:bg-[#f58220] hover:text-white text-[11px] font-bold transition cursor-pointer">
+          EN
+        </button>
+        <button onclick="openOrdersInbox()" class="relative p-2 -mr-2 text-stone-800 hover:text-[#f58220] cursor-pointer" aria-label="Cart">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span id="topCartBadge" class="absolute top-0.5 right-0 bg-[#f58220] text-white text-[10px] font-bold w-4.5 h-4.5 px-1 rounded-full flex items-center justify-center">0</span>
+      </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 pt-4">
+
+    <!-- LEVEL 1: HOME VIEW -->
+    <div id="homeView" class="space-y-7">
+
+      <!-- Hero Offer Banner Slider (Ghorer Bazar Style) -->
+      <section class="relative overflow-hidden rounded-2xl shadow-sm border border-stone-100">
+        <div id="heroBannerTrack" class="flex transition-transform duration-500 ease-out">
+          <div class="w-full shrink-0 bg-gradient-to-r from-[#fef3c7] via-[#fde68a] to-[#fed7aa] p-6 sm:p-9 flex items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-[#f58220] text-white px-2.5 py-0.5 rounded-full">সরাসরি উৎস থেকে</span>
+              <h2 class="text-xl sm:text-3xl font-bold text-[#78350f] mt-2 leading-tight">২ লিটারে ৪০ টাকা ছাড়<br class="hidden sm:block"> ৫ লিটারে ১০০ টাকা ছাড়</h2>
+              <p class="text-xs sm:text-sm text-[#92400e] mt-1.5">খাঁটি সরিষার তেল, ঘি, গুড় ও বাড়িতে উৎপাদিত পণ্য</p>
+            </div>
+            <div class="text-5xl sm:text-7xl shrink-0">🫙</div>
+          </div>
+          <div class="w-full shrink-0 bg-gradient-to-r from-[#dcfce7] via-[#bbf7d0] to-[#d9f99d] p-6 sm:p-9 flex items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-[#15803d] text-white px-2.5 py-0.5 rounded-full">ইউটিউব ডকুমেন্টারি</span>
+              <h2 class="text-xl sm:text-3xl font-bold text-[#14532d] mt-2 leading-tight">দেখে নিন আপনার পণ্য<br class="hidden sm:block"> কোথায় ও কীভাবে তৈরি হয়</h2>
+              <p class="text-xs sm:text-sm text-[#166534] mt-1.5">প্রতিটি যাচাইকৃত বিক্রেতার ভিডিও ও নিরাপদ এসক্রো পেমেন্ট</p>
+            </div>
+            <div class="text-5xl sm:text-7xl shrink-0">🧺</div>
+          </div>
+        </div>
+        <div id="bannerDots" class="absolute bottom-3 left-4 flex gap-1.5"></div>
+      </section>
+
+      <!-- Featured Categories (Horizontal clean icons) -->
+      <section>
+        <div class="text-center mb-4">
+          <h2 class="text-lg sm:text-xl font-bold text-stone-900">Featured Categories</h2>
+          <p class="text-[11px] text-stone-500">ক্যাটাগরিতে ক্লিক করে বিক্রেতাদের তালিকা দেখুন</p>
+        </div>
+        <div id="featuredCatRow" class="flex gap-3 sm:gap-4 overflow-x-auto pb-2 scrollbar-hide"></div>
+      </section>
+
+      <!-- Our Verified Sellers / Brands (Ghorer Bazar "Our Brands" section) -->
+      <section>
+        <div class="flex items-center justify-between border-b border-stone-200 pb-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-stone-900">আমাদের যাচাইকৃত বিক্রেতা</h2>
+            <div class="w-12 h-0.5 bg-[#f58220] mt-1"></div>
+          </div>
+          <button onclick="openCategory('agro')" class="text-xs font-bold text-[#f58220] cursor-pointer">SEE ALL &rarr;</button>
+        </div>
+        <div id="brandsRow" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      </section>
+
+      <!-- Top Selling Products (2-col mobile, 4-col desktop, orange outlined Add To Cart) -->
+      <section>
+        <div class="text-center mb-4">
+          <h2 class="text-lg sm:text-xl font-bold text-stone-900">Top Selling Products</h2>
+        </div>
+        <div id="topProductsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4"></div>
+      </section>
+
+
+
+      <!-- Trust Badges Strip (4-col compact) -->
+      <section class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
+        <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+          <div class="text-xl mb-1">🛡️</div>
+          <div class="text-xs font-bold text-stone-900" data-bn="এসক্রো নিরাপত্তা" data-en="Escrow Protection">এসক্রো নিরাপত্তা</div>
+          <div class="text-[10px] text-stone-500 mt-0.5" data-bn="মাল পেয়ে ওকে বললে পেমেন্ট" data-en="Paid after delivery confirm">মাল পেয়ে ওকে বললে পেমেন্ট</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+          <div class="text-xl mb-1">▶</div>
+          <div class="text-xs font-bold text-stone-900" data-bn="ভিডিও যাচাইকৃত" data-en="Video Verified">ভিডিও যাচাইকৃত</div>
+          <div class="text-[10px] text-stone-500 mt-0.5" data-bn="প্রতিটি বিক্রেতার ডকুমেন্টারি" data-en="Direct factory documentaries">প্রতিটি বিক্রেতার ডকুমেন্টারি</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+          <div class="text-xl mb-1">🤝</div>
+          <div class="text-xs font-bold text-stone-900" data-bn="স্বচ্ছ কমিশন" data-en="Transparent Fee">স্বচ্ছ কমিশন</div>
+          <div class="text-[10px] text-stone-500 mt-0.5" data-bn="পাইকারি ২% • খুচরা ৫%" data-en="2% Wholesale • 5% Retail">পাইকারি ২% • খুচরা ৫%</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+          <div class="text-xl mb-1">🚚</div>
+          <div class="text-xs font-bold text-stone-900" data-bn="সারা দেশে ডেলিভারি" data-en="Nationwide Delivery">সারা দেশে ডেলিভারি</div>
+          <div class="text-[10px] text-stone-500 mt-0.5" data-bn="কুরিয়ার ও লোকাল পিকআপ" data-en="Courier & local pickup">কুরিয়ার ও লোকাল পিকআপ</div>
+        </div>
+      </section>
+
+      <!-- Compact Foldable FAQ -->
+      <section class="mt-6 space-y-2 text-xs">
+        <h3 class="text-sm font-bold text-stone-900 mb-2" data-bn="সাধারণ প্রশ্নোত্তর (FAQ)" data-en="Frequently Asked Questions (FAQ)">সাধারণ প্রশ্নোত্তর (FAQ)</h3>
+        <details class="bg-stone-50 border border-stone-200 rounded-xl p-3 cursor-pointer">
+          <summary class="font-bold text-stone-800" data-bn="আমার টাকা কি নিরাপদ থাকবে?" data-en="Is my payment safe?">আমার টাকা কি নিরাপদ থাকবে?</summary>
+          <p class="text-stone-600 mt-1.5 leading-relaxed">জি। আপনি টাকা সরাসরি বিক্রেতাকে না দিয়ে OneAddressBD-এর এসক্রো অ্যাকাউন্টে জমা দেবেন। মাল হাতে পেয়ে ঠিক আছে জানালেই বিক্রেতা টাকা পাবেন।</p>
+        </details>
+        <details class="bg-stone-50 border border-stone-200 rounded-xl p-3 cursor-pointer">
+          <summary class="font-bold text-stone-800" data-bn="কমিশন কে এবং কত দেয়?" data-en="Who pays the service commission?">কমিশন কে এবং কত দেয়?</summary>
+          <p class="text-stone-600 mt-1.5 leading-relaxed">ক্রেতার জন্য কোনো লুকানো চার্জ নেই। বিক্রেতার সম্মতিতে পণ্যের মূল্য থেকেই পাইকারিতে ২% এবং খুচরায় ৫% সমন্বয় করা হয়।</p>
+        </details>
+        <details class="bg-stone-50 border border-stone-200 rounded-xl p-3 cursor-pointer">
+          <summary class="font-bold text-stone-800" data-bn="কাস্টমাইজড পণ্য কীভাবে অর্ডার করব?" data-en="How do I request a custom order?">কাস্টমাইজড পণ্য কীভাবে অর্ডার করব?</summary>
+          <p class="text-stone-600 mt-1.5 leading-relaxed">উপরের “কাস্টম অর্ডার” ক্যাটাগরিতে ক্লিক করে আপনার চাহিদা পোস্ট করুন। যে কারিগর বা পাইকার পারবেন তিনি ওখানেই উত্তর দেবেন।</p>
+        </details>
+      </section>
+
+      <!-- Contact Footer -->
+      <footer class="mt-8 pt-6 border-t border-stone-200 text-xs text-stone-600 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div class="font-bold text-stone-900 text-sm">এক ঠিকানা (OneAddressBD)</div>
+          <p class="mt-0.5">দেশের সব পাইকারি ব্যবসায়ী, কারিগর ও খুচরা ক্রেতার নিরাপদ লেনদেনের মাধ্যম।</p>
+        </div>
+        <div class="space-y-1 text-left sm:text-right">
+          <div>📞 ফোন / হোয়াটসঅ্যাপ: <a href="tel:01700000000" class="font-bold text-[#f58220]">01700-000000</a> <span class="text-[10px] text-stone-400">(আপনার আসল নাম্বার বসান)</span></div>
+          <div>✉️ ইমেইল: <a href="mailto:contact@oneaddressbd.com" class="font-bold text-[#f58220]">contact@oneaddressbd.com</a> <span class="text-[10px] text-stone-400">(আপনার আসল ইমেইল বসান)</span></div>
+        </div>
+      </footer>
+
+    </div>
+
+    <!-- LEVEL 2: CATEGORY -> SELLERS LIST -->
+    <div id="sellersView" class="hidden space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+        <div class="flex items-center gap-2.5">
+          <button onclick="showHome()" class="px-3 py-1.5 rounded-lg border border-stone-300 text-xs font-semibold text-stone-700 cursor-pointer">&larr; হোম</button>
+          <h2 id="sellersViewTitle" class="text-base sm:text-lg font-bold text-stone-900"></h2>
+        </div>
+        <select id="organicFilter" onchange="renderSellersInCategory()" class="px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs bg-white">
+          <option value="all">সব ধরন</option>
+          <option value="অর্গানিক">অর্গানিক</option>
+          <option value="মিশ্র">মিশ্র</option>
+          <option value="নন-অর্গানিক">নন-অর্গানিক</option>
+        </select>
+      </div>
+      <div id="sellersListGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- LEVEL 3: SELLER PROFILE + VIDEO DOCUMENTARY + NUMBERED PRODUCTS -->
+    <div id="sellerShopView" class="hidden space-y-5">
+      <div class="flex items-center gap-2 text-xs text-stone-500">
+        <button onclick="showHome()" class="cursor-pointer hover:text-[#f58220]">হোম</button>
+        <span>/</span>
+        <button id="backToCatBtn" onclick="backToCategory()" class="cursor-pointer hover:text-[#f58220] font-medium"></button>
+        <span>/</span>
+        <span id="shopBreadcrumbName" class="text-stone-900 font-semibold"></span>
+      </div>
+
+      <section id="sellerProfileCard" class="bg-stone-50 rounded-2xl border border-stone-200 p-5"></section>
+      <section id="sellerVideoSection" class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs"></section>
+
+      <section>
+        <h3 class="text-base font-bold text-stone-900 mb-3">পণ্যের তালিকা (ছবি ও দামসহ)</h3>
+        <div id="sellerProductsList" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4"></div>
+      </section>
+    </div>
+
+
+    <!-- CUSTOM ORDER DEDICATED VIEW (Inside Category) -->
+    <div id="customView" class="hidden space-y-4">
+      <div class="flex items-center gap-2.5 border-b border-stone-200 pb-3">
+        <button onclick="showHome()" class="px-3 py-1.5 rounded-lg border border-stone-300 text-xs font-semibold text-stone-700 cursor-pointer">&larr; হোম</button>
+        <h2 class="text-base sm:text-lg font-bold text-stone-900" data-en="Custom Order & Seller Q&A" data-bn="কাস্টম অর্ডার ও প্রশ্নোত্তর">কাস্টম অর্ডার ও প্রশ্নোত্তর</h2>
+      </div>
+      <!-- Custom Order / Ask a Seller (কাস্টমাইজড অর্ডার ও প্রশ্নোত্তর) -->
+      <section class="mt-8 bg-orange-50/70 rounded-2xl border border-orange-200 p-4 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="text-[11px] font-bold bg-[#f58220] text-white px-2.5 py-0.5 rounded-full">কাস্টম অর্ডার</span>
+            <h2 class="text-base sm:text-lg font-bold text-stone-900 mt-1.5">কাস্টমাইজড কিছু বানাতে চান? বিক্রেতাদের জিজ্ঞেস করুন</h2>
+            <p class="text-xs text-stone-600 mt-0.5">আপনার চাহিদা লিখে পোস্ট করুন—যে কারিগর বা পাইকার পারবেন তিনি উত্তর দেবেন। আর লেনদেনের নিরাপদ মাধ্যম হব আমরা (OneAddressBD)।</p>
+          </div>
+          <button onclick="openCustomReqModal()" class="px-4 py-2 rounded-xl gb-orange hover:bg-[#e07316] text-white text-xs font-bold cursor-pointer shrink-0">
+            + কাস্টম প্রশ্ন করুন
+          </button>
+        </div>
+        <div id="customReqList" class="space-y-3 text-xs">
+          <div class="bg-white rounded-xl border border-stone-200 p-3.5">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-stone-900">প্রশ্ন: ১০০ পিস কাস্টম লোগোসহ বাঁশের গিফট বক্স বানাতে চাই</span>
+              <span class="text-[10px] text-stone-500">ঢাকা</span>
+            </div>
+            <p class="text-stone-600 mb-2">বাজেট প্রতি পিস ১৮০–২২০ টাকা, ১৫ দিনের মধ্যে ডেলিভারি দরকার।</p>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-emerald-900">
+              <strong>উত্তর (লাকসাম বাঁশ ও বেত কুটির):</strong> জি ভাই, আমরা পারবো। প্রতি পিস ২০০ টাকা পড়বে। OneAddressBD এসক্রো পেমেন্টে অর্ডার কনফার্ম করলে কাজ শুরু করে দেব।
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border border-stone-200 p-3.5">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-stone-900">প্রশ্ন: বাচ্চাদের জন্মদিনের জন্য ৫০টি কাঠের খেলনা সেট লাগবে</span>
+              <span class="text-[10px] text-stone-500">চট্টগ্রাম</span>
+            </div>
+            <p class="text-stone-600 mb-2">নিরাপদ রঙ ও নাম প্রিন্টসহ পাইকারি রেট জানতে চাই।</p>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-emerald-900">
+              <strong>উত্তর (কুমিল্লা উড টয়েজ):</strong> আমাদের কাছে রেডি স্টক আছে। কাস্টম নামসহ পাইকারি দাম ২৪০ টাকা/সেট।
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+    </div>
+
+  </main>
+
+
+  <!-- Floating WhatsApp Quick Help Button -->
+  <a href="https://wa.me/8801700000000?text=Assalamu%20Alaikum%2C%20I%20need%20help%20with%20OneAddressBD" target="_blank" rel="noopener" class="fixed bottom-20 md:bottom-6 right-4 z-40 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-3.5 py-2.5 rounded-full shadow-lg flex items-center gap-1.5 text-xs font-bold transition" title="WhatsApp Help">
+    <span>💬</span><span class="hidden sm:inline">WhatsApp</span>
+  </a>
+
+  <!-- Fixed Orange Bottom Navigation Bar (Ghorer Bazar App Style) -->
+  <nav class="fixed bottom-0 inset-x-0 gb-orange text-white z-40 shadow-lg md:hidden">
+    <div class="grid grid-cols-5 h-15 py-2 text-[10px] font-semibold">
+      <button onclick="showHome()" class="flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <span class="text-base leading-none">🏠</span>
+        <span>HOME</span>
+      </button>
+      <button onclick="openMenuModal()" class="flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <span class="text-base leading-none">▦</span>
+        <span>MENU</span>
+      </button>
+      <button onclick="openOrdersInbox()" class="relative flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <span class="text-base leading-none">🛍️</span>
+        <span id="bottomCartBadge" class="absolute top-0 right-4 bg-stone-900 text-white text-[9px] font-bold px-1 rounded-full">0</span>
+        <span>CART</span>
+      </button>
+      <button onclick="openSearchPrompt()" class="flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <span class="text-base leading-none">🔍</span>
+        <span>SEARCH</span>
+      </button>
+      <button onclick="openSellerModal()" class="flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <span class="text-base leading-none">👤</span>
+        <span>ACCOUNT</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Order Modal -->
+  <div id="orderModal" class="fixed inset-0 bg-black/45 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-stone-200 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between border-b border-stone-200 pb-3 mb-4">
+        <div>
+          <h3 class="text-base font-bold text-stone-900">নিরাপদ অর্ডার করুন</h3>
+          <p id="ordProductHeader" class="text-xs text-stone-500 mt-0.5"></p>
+        </div>
+        <button onclick="closeOrderModal()" class="text-stone-400 hover:text-stone-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <form onsubmit="submitOrder(event)" class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">অর্ডারের ধরন</label>
+          <select id="ordType" onchange="updateOrderCalc()" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-stone-50 text-xs">
+            <option value="retail">খুচরা অর্ডার (স্বচ্ছ কমিশন ৫%)</option>
+            <option value="wholesale">পাইকারি অর্ডার (স্বচ্ছ কমিশন ২%)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">পরিমাণ *</label>
+            <input required id="ordQty" type="number" min="1" value="1" oninput="updateOrderCalc()" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">মোট মূল্য</label>
+            <input readonly id="ordTotal" type="text" class="w-full px-3 py-2 rounded-lg border border-stone-200 bg-stone-100 text-xs font-bold text-[#f58220]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">পেমেন্ট পদ্ধতি</label>
+          <select id="ordPay" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-stone-50 text-xs">
+            <option value="escrow">এসক্রো নিরাপদ পেমেন্ট (OneAddressBD)</option>
+            <option value="cod">কন্ডিশনাল কুরিয়ার (ডেলিভারি চার্জ অগ্রিম)</option>
+            <option value="pickup">সরাসরি দেখা করে হাতে-হাতে</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">মোবাইল নাম্বার *</label>
+          <input required id="ordPhone" type="tel" placeholder="01XXXXXXXXX" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-xs" />
+        </div>
+        <div id="ordCommBox" class="p-3 rounded-lg bg-orange-50 border border-orange-200 text-xs text-orange-900 leading-relaxed"></div>
+        <button type="submit" class="w-full gb-orange hover:bg-[#e07316] text-white font-bold py-2.5 rounded-xl text-sm cursor-pointer">
+          অর্ডার কনফার্ম করুন
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Orders / Cart Modal -->
+  <div id="ordersInboxModal" class="fixed inset-0 bg-black/45 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-stone-200 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-4">
+        <h3 class="text-base font-bold text-stone-900">আপনার অর্ডার / কার্ট</h3>
+        <button onclick="closeOrdersInbox()" class="text-stone-400 hover:text-stone-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <div id="ordersListContainer" class="space-y-3 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Menu Drawer Modal -->
+  <div id="menuModal" class="fixed inset-0 bg-black/45 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-stone-200 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-3">
+        <h3 class="text-base font-bold text-stone-900">সকল ক্যাটাগরি</h3>
+        <button onclick="closeMenuModal()" class="text-stone-400 hover:text-stone-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <div id="menuCategoryList" class="space-y-1.5 text-sm"></div>
+      <button onclick="closeMenuModal(); openSellerModal();" class="w-full mt-4 gb-orange text-white font-bold py-2.5 rounded-xl text-xs cursor-pointer">
+        + বিক্রেতা হিসেবে যুক্ত হোন
+      </button>
+    </div>
+  </div>
+
+  <!-- Seller Registration Modal -->
+  <div id="sellerModal" class="fixed inset-0 bg-black/45 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-stone-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-4">
+        <h3 class="text-base font-bold text-stone-900">নতুন বিক্রেতা / খামার নিবন্ধন</h3>
+        <button onclick="closeSellerModal()" class="text-stone-400 hover:text-stone-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <form id="sellerForm" onsubmit="submitNewSeller(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold mb-1">ক্যাটাগরি *</label>
+          <select id="newCat" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-stone-50"></select>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">প্রতিষ্ঠানের নাম *</label>
+          <input required id="newSellerName" type="text" placeholder="যেমন: করিম এগ্রো" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">ঠিকানা *</label>
+          <input required id="newAddress" type="text" placeholder="গ্রাম, থানা, জেলা" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">বিবরণ *</label>
+          <textarea required id="newDesc" rows="2" placeholder="কী কী উৎপাদন করেন..." class="w-full px-3 py-2 rounded-lg border border-stone-300"></textarea>
+        </div>
+        <button type="submit" class="w-full gb-orange text-white font-bold py-2.5 rounded-xl text-sm cursor-pointer">
+          ডিরেক্টরিতে যুক্ত করুন
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Custom Order Request Modal -->
+  <div id="customReqModal" class="fixed inset-0 bg-black/45 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-stone-200">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-4">
+        <h3 class="text-base font-bold text-stone-900">কাস্টমাইজড পণ্যের প্রশ্ন করুন</h3>
+        <button onclick="closeCustomReqModal()" class="text-stone-400 hover:text-stone-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <form onsubmit="submitCustomReq(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold mb-1">কী বানাতে চান? *</label>
+          <input required id="cTitle" type="text" placeholder="যেমন: ৫০ পিস কাস্টম প্রিন্টেড টি-শার্ট" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">বিস্তারিত (পরিমাণ, বাজেট, সময়) *</label>
+          <textarea required id="cDesc" rows="2" placeholder="আপনার চাহিদা ও বাজেট লিখুন..." class="w-full px-3 py-2 rounded-lg border border-stone-300"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">আপনার জেলা *</label>
+          <input required id="cDist" type="text" placeholder="যেমন: কুমিল্লা" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+        </div>
+        <button type="submit" class="w-full gb-orange text-white font-bold py-2.5 rounded-xl text-sm cursor-pointer">
+          পোস্ট করুন
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Live Search Modal (replaces blocked browser prompt) -->
+  <div id="searchModal" class="fixed inset-0 bg-black/45 z-50 hidden items-start justify-center p-4 pt-20">
+    <div class="bg-white rounded-2xl max-w-md w-full p-4 shadow-2xl border border-stone-200">
+      <div class="flex items-center justify-between gap-2 border-b border-stone-200 pb-3 mb-3">
+        <input id="liveSearchInput" type="text" oninput="runLiveSearch()" placeholder="পণ্য, বিক্রেতা বা জেলা লিখুন (যেমন: ঘি, গুড়, বাঁশ)..." class="flex-1 px-3 py-2 rounded-lg bg-stone-50 border border-stone-300 text-xs sm:text-sm focus:outline-none focus:border-[#f58220]" />
+        <button onclick="closeSearchModal()" class="text-stone-400 hover:text-stone-700 text-2xl leading-none px-1 cursor-pointer">&times;</button>
+      </div>
+      <div id="liveSearchResults" class="space-y-2 max-h-72 overflow-y-auto text-xs">
+        <p class="text-stone-400 text-center py-4">সার্চ করতে পণ্যের বা বিক্রেতার নাম লিখুন...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function makeThumb(label, bg, fg, icon) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="320" viewBox="0 0 400 320"><rect width="400" height="320" fill="${bg}"/><text x="200" y="155" font-size="68" text-anchor="middle">${icon}</text><text x="200" y="242" font-family="sans-serif" font-size="22" font-weight="700" fill="${fg}" text-anchor="middle">${label}</text></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const categories = [
+      { id: "agro", name: "খেতে-খামার ও ঘরোয়া", short: "এগ্রো ও ঘরোয়া", icon: "🌾", bg: "#fff7ed" },
+      { id: "poultry", name: "হাঁস-মুরগি", short: "হাঁস-মুরগি", icon: "🦆", bg: "#f0fdf4" },
+      { id: "handicraft", name: "মৃৎশিল্প ও ক্রাফট", short: "হ্যান্ডিক্রাফট", icon: "🧺", bg: "#fefce8" },
+      { id: "clothing", name: "পাইকারি কাপড়", short: "কাপড়", icon: "👕", bg: "#f0f9ff" },
+      { id: "shoes", name: "জুতা", short: "জুতা", icon: "👟", bg: "#faf5ff" },
+      { id: "ornaments", name: "অর্নামেন্টস", short: "অর্নামেন্টস", icon: "💎", bg: "#fdf2f8" },
+      { id: "electronics", name: "ইলেকট্রনিক্স", short: "ইলেকট্রনিক্স", icon: "💡", bg: "#f5f5f4" },
+      { id: "gadgets", name: "গ্যাজেট", short: "গ্যাজেট", icon: "🎧", bg: "#eef2ff" },
+      { id: "toys", name: "খেলনা", short: "খেলনা", en: "Toys", icon: "🧸", bg: "#fef2f2" },
+      { id: "custom", name: "কাস্টম অর্ডার", short: "কাস্টম অর্ডার", en: "Custom Order", icon: "💬", bg: "#fff7ed" }
+    ];
+
+    const sellers = [
+      {
+        id: 1, cat: "agro", name: "বিসমিল্লাহ এগ্রো", owner: "মোঃ আব্দুল করিম",
+        address: "শেরপুর, বগুড়া", phone: "01711-101010", organic: "অর্গানিক", badge: "কোয়ালিটি সার্টিফায়েড",
+        desc: "নিজস্ব জমিতে রাসায়নিক সার ছাড়া উৎপাদিত লাল চাল, লাল আটা, গম ও কাঠের ঘানির সরিষার তেল ও গাওয়া ঘি।",
+        products: [
+          { name: "লাল চাল (১ কেজি)", en: "Red Rice (1 kg)", retail: 95, wholesale: 80, moq: "২০ কেজি", discount: "১৫৳ ছাড়", img: makeThumb("লাল চাল", "#fef3c7", "#92400e", "🌾") },
+          { name: "লাল আটা (১ কেজি)", en: "Red Wheat Flour (1 kg)", retail: 85, wholesale: 70, moq: "২০ কেজি", discount: "", img: makeThumb("লাল আটা", "#ffedd5", "#9a3412", "🥣") },
+          { name: "কাঠের ঘানির সরিষার তেল (১ লিটার)", en: "Wood-Pressed Mustard Oil (1L)", retail: 340, wholesale: 295, moq: "১০ লিটার", discount: "৪৫৳ ছাড়", img: makeThumb("সরিষার তেল", "#fde68a", "#78350f", "🫙") },
+          { name: "খাঁটি গাওয়া ঘি (৫০০ গ্রাম)", en: "Pure Cow Ghee (500g)", retail: 820, wholesale: 730, moq: "৫ কেজি", discount: "৯০৳ ছাড়", img: makeThumb("গাওয়া ঘি", "#fef3c7", "#b45309", "🧈") }
+        ]
+      },
+      {
+        id: 2, cat: "agro", name: "দোয়েল এগ্রো", owner: "ফাতেমা আক্তার",
+        address: "লাকসাম, কুমিল্লা", phone: "01812-202020", organic: "মিশ্র", badge: "পরিচয় যাচাইকৃত",
+        desc: "ঘরোয়া ঘি, খাঁটি হলুদ ও আঞ্চলিক কৃষকদের থেকে সংগ্রহ করা চাল-ডাল।",
+        products: [
+          { name: "দানাদার ঘি (৫০০ গ্রাম)", en: "Granular Pure Ghee (500g)", retail: 800, wholesale: 710, moq: "৫ কেজি", discount: "৫০৳ ছাড়", img: makeThumb("দানাদার ঘি", "#ffedd5", "#9a3412", "🧈") },
+          { name: "ঘরোয়া হলুদ গুঁড়া (৫০০ গ্রাম)", en: "Homemade Turmeric Powder (500g)", retail: 260, wholesale: 215, moq: "১০ কেজি", discount: "", img: makeThumb("হলুদ গুঁড়া", "#fef08a", "#713f12", "🧂") }
+        ]
+      },
+      {
+        id: 3, cat: "agro", name: "রাজু খামার", owner: "রাজু আহমেদ",
+        address: "চৌগাছা, যশোর", phone: "01913-303030", organic: "অর্গানিক", badge: "কোয়ালিটি সার্টিফায়েড",
+        desc: "নিজস্ব খেজুর বাগান থেকে সংগৃহীত রসে চিনিমুক্ত পাটালি ও ঝোলা গুড়।",
+        products: [
+          { name: "যশোরের ঝোলা খেজুর গুড় (১ কেজি)", en: "Jashore Liquid Date Jaggery / Gur (1 kg)", retail: 320, wholesale: 275, moq: "১০ কেজি", discount: "৪৫৳ ছাড়", img: makeThumb("ঝোলা গুড়", "#fed7aa", "#7c2d12", "🍯") },
+          { name: "নলেন পাটালি গুড় (১ কেজি)", en: "Nolen Patali Date Jaggery (1 kg)", retail: 340, wholesale: 290, moq: "১০ কেজি", discount: "৫০৳ ছাড়", img: makeThumb("পাটালি গুড়", "#fde68a", "#78350f", "🍯") }
+        ]
+      },
+      {
+        id: 4, cat: "handicraft", name: "লাকসাম বাঁশ ও বেত কুটির", owner: "রফিকুল ইসলাম",
+        address: "লাকসাম, কুমিল্লা", phone: "01816-606060", organic: "অর্গানিক", badge: "কোয়ালিটি সার্টিফায়েড",
+        desc: "গ্রামের দক্ষ কারিগরদের হাতে তৈরি বাঁশের ঝুড়ি, কুলা, ডালি ও ফুলদানি।",
+        products: [
+          { name: "হাতে বোনা বাঁশের ঝুড়ি", en: "Handwoven Bamboo Basket", retail: 180, wholesale: 120, moq: "১০ পিস", discount: "", img: makeThumb("বাঁশের ঝুড়ি", "#ecfccb", "#3f6212", "🧺") },
+          { name: "ঐতিহ্যবাহী কুলা ও ডালি সেট", en: "Traditional Bamboo Kula & Dali Set", retail: 420, wholesale: 310, moq: "৫ সেট", discount: "১০০৳ ছাড়", img: makeThumb("কুলা ও ডালি", "#f0fdf4", "#14532d", "🧺") }
+        ]
+      },
+      {
+        id: 5, cat: "poultry", name: "সিলেট দেশি খামার", owner: "মাহমুদ হাসান",
+        address: "শ্রীমঙ্গল, মৌলভীবাজার", phone: "01715-505050", organic: "অর্গানিক", badge: "পরিচয় যাচাইকৃত",
+        desc: "মুক্ত পরিবেশে পালিত দেশি মুরগি, পাতিহাঁস ও হাঁসের ডিম।",
+        products: [
+          { name: "দেশি মুরগি (১ কেজি)", en: "Deshi Free-Range Chicken (1 kg)", retail: 580, wholesale: 510, moq: "১০টি", discount: "", img: makeThumb("দেশি মুরগি", "#dcfce7", "#166534", "🐓") },
+          { name: "দেশি পাতিহাঁস (প্রতি পিস)", en: "Deshi Duck (Per Piece)", retail: 650, wholesale: 560, moq: "১০টি", discount: "", img: makeThumb("দেশি পাতিহাঁস", "#ecfccb", "#3f6212", "🦆") }
+        ]
+      },
+      {
+        id: 6, cat: "clothing", name: "ইসলামপুর বস্ত্রালয়", owner: "হাজী সাইফুল ইসলাম",
+        address: "ইসলামপুর, ঢাকা", phone: "01917-707070", organic: "নন-অর্গানিক", badge: "কোয়ালিটি সার্টিফায়েড",
+        desc: "সরাসরি কারখানা থেকে পাইকারি থ্রি-পিস, লুঙ্গি ও থান কাপড়।",
+        products: [
+          { name: "সুতি প্রিন্টেড থ্রি-পিস", en: "Cotton Printed Three-Piece", retail: 750, wholesale: 540, moq: "১২ পিস", discount: "", img: makeThumb("থ্রি-পিস", "#e0f2fe", "#075985", "👗") }
+        ]
+      }
+    ];
+
+    let activeCatId = null;
+    let currentOrderItem = null;
+    const receivedOrders = [];
+    let bannerIdx = 0;
+
+    function initApp() {
+      // Banner dots
+      const dots = document.getElementById('bannerDots');
+      dots.innerHTML = [0, 1].map(i => `<button onclick="setBanner(${i})" class="w-2 h-2 rounded-full cursor-pointer ${i === 0 ? 'bg-[#f58220] w-5' : 'bg-white/80'}"></button>`).join('');
+      setInterval(() => setBanner((bannerIdx + 1) % 2), 4000);
+
+      // Featured Categories row
+      document.getElementById('featuredCatRow').innerHTML = categories.map(c => `
+        <button onclick="openCategory('${c.id}')" class="shrink-0 w-22 sm:w-26 text-center cursor-pointer group">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-2xl border border-stone-100 shadow-xs flex items-center justify-center text-3xl sm:text-4xl group-hover:border-[#f58220] transition" style="background:${c.bg}">
+            ${c.icon}
+          </div>
+          <div class="text-xs font-medium text-stone-800 mt-2 leading-tight">${c.short}</div>
+        </button>
+      `).join('');
+
+      // Brands Row
+      document.getElementById('brandsRow').innerHTML = sellers.slice(0, 4).map(s => `
+        <button onclick="openSellerShop(${s.id})" class="p-4 rounded-xl border border-stone-200 bg-white hover:border-[#f58220] transition cursor-pointer text-center shadow-xs">
+          <div class="font-bold text-sm text-stone-900 truncate">${s.name}</div>
+          <div class="text-[10px] text-[#f58220] font-semibold mt-0.5">${s.badge}</div>
+        </button>
+      `).join('');
+
+      // Top Selling Products Grid
+      const top = [];
+      sellers.forEach(s => s.products.slice(0, 2).forEach((p, idx) => top.push({ sId: s.id, pIdx: idx, ...p })));
+      document.getElementById('topProductsGrid').innerHTML = top.slice(0, 8).map(p => `
+        <article class="bg-white rounded-xl border border-stone-200 overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition">
+          <div onclick="openSellerShop(${p.sId})" class="cursor-pointer">
+            <div class="relative">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-36 sm:h-40 object-cover" />
+              ${p.discount ? `<span class="absolute top-2 right-2 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded-full leading-none shadow">${p.discount}</span>` : ''}
+            </div>
+            <div class="p-3 pb-2">
+              <h3 class="text-xs sm:text-sm font-medium text-stone-900 line-clamp-2 min-h-[2.2rem]" data-bn="${p.name}" data-en="${p.en || p.name}">${currentLang === "en" ? (p.en || p.name) : p.name}</h3>
+              <div class="text-sm font-bold gb-orange-text mt-1">৳${p.retail}</div>
+              <div class="text-[10px] text-stone-500">পাইকারি: ৳${p.wholesale}</div>
+            </div>
+          </div>
+          <div class="p-3 pt-0">
+            <button onclick="openOrderModal(${p.sId}, ${p.pIdx})" class="w-full py-1.5 rounded-lg border border-[#f58220] text-[#f58220] hover:bg-[#f58220] hover:text-white text-xs font-bold transition cursor-pointer">
+              🛒 Add To Cart
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      // Menu & Seller Modal categories
+      document.getElementById('menuCategoryList').innerHTML = categories.map(c => `
+        <button onclick="closeMenuModal(); openCategory('${c.id}')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-orange-50 text-left cursor-pointer">
+          <span>${c.icon} ${c.name}</span><span class="text-stone-400">&rsaquo;</span>
+        </button>
+      `).join('');
+      document.getElementById('newCat').innerHTML = categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    }
+
+    function setBanner(idx) {
+      bannerIdx = idx;
+      document.getElementById('heroBannerTrack').style.transform = `translateX(-${idx * 100}%)`;
+      document.getElementById('bannerDots').innerHTML = [0, 1].map(i => `<button onclick="setBanner(${i})" class="h-2 rounded-full cursor-pointer transition-all ${i === idx ? 'bg-[#f58220] w-5' : 'bg-white/80 w-2'}"></button>`).join('');
+    }
+
+    function hideAll() {
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('sellersView').classList.add('hidden');
+      document.getElementById('sellerShopView').classList.add('hidden');
+      document.getElementById('customView').classList.add('hidden');
+    }
+
+    function showHome() {
+      hideAll();
+      document.getElementById('homeView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCategory(catId) {
+      if (catId === 'custom') { hideAll(); document.getElementById('customView').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      activeCatId = catId;
+      hideAll();
+      document.getElementById('sellersView').classList.remove('hidden');
+      const cat = categories.find(c => c.id === catId);
+      document.getElementById('sellersViewTitle').textContent = `${cat.icon} ${cat.name}`;
+      document.getElementById('organicFilter').value = 'all';
+      renderSellersInCategory();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSellersInCategory() {
+      const f = document.getElementById('organicFilter').value;
+      const list = sellers.filter(s => s.cat === activeCatId && (f === 'all' || s.organic === f));
+      const grid = document.getElementById('sellersListGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full text-center p-10 text-sm text-stone-500 border border-stone-200 rounded-xl">এই ফিল্টারে কোনো বিক্রেতা নেই।</div>`;
+        return;
+      }
+      grid.innerHTML = list.map((s, idx) => `
+        <article onclick="openSellerShop(${s.id})" class="bg-white rounded-xl border border-stone-200 p-4 hover:border-[#f58220] transition cursor-pointer shadow-xs">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-orange-50 text-[#f58220] border border-orange-200">${s.badge}</span>
+            <span class="text-[11px] text-stone-500">${s.organic}</span>
+          </div>
+          <h3 class="text-base font-bold text-stone-900">${idx + 1}. ${s.name}</h3>
+          <p class="text-xs text-stone-500 mb-2">📍 ${s.address}</p>
+          <p class="text-xs text-stone-600 line-clamp-2 mb-2">${s.desc}</p>
+          <div class="text-[11px] text-stone-700 bg-stone-50 border border-stone-100 rounded-lg p-2 mb-3">
+            <strong>পণ্যসমূহ:</strong> ${s.products.map(p => p.name.split('(')[0].trim()).join(', ')}
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold gb-orange-text">পণ্য তালিকা দেখুন &rarr;</span>
+            <button onclick="event.stopPropagation(); alert('এখানে ‘${s.name}’-এর ইউটিউব ভিডিও ডকুমেন্টারি চালু হবে!')" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold cursor-pointer">
+              ▶ ভিডিও দেখুন
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openSellerShop(sellerId) {
+      const s = sellers.find(x => x.id === sellerId);
+      if (!s) return;
+      activeCatId = s.cat;
+      const cat = categories.find(c => c.id === s.cat);
+      hideAll();
+      document.getElementById('sellerShopView').classList.remove('hidden');
+      document.getElementById('backToCatBtn').textContent = cat.name;
+      document.getElementById('shopBreadcrumbName').textContent = s.name;
+
+      document.getElementById('sellerProfileCard').innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-orange-50 text-[#f58220] border border-orange-200">${s.badge} • ${s.organic}</span>
+            <h2 class="text-xl font-bold text-stone-900 mt-1.5">${s.name}</h2>
+            <p class="text-xs text-stone-600 mt-0.5">স্বত্বাধিকারী: ${s.owner} • 📍 ${s.address}</p>
+            <p class="text-xs sm:text-sm text-stone-700 mt-2 leading-relaxed">${s.desc}</p>
+          </div>
+          <a href="tel:${s.phone.replace(/-/g,'')}" class="px-4 py-2 rounded-xl border border-[#f58220] text-[#f58220] font-bold text-xs">কল: ${s.phone}</a>
+        </div>
+      `;
+
+      document.getElementById('sellerVideoSection').innerHTML = `
+        <div class="p-4 flex flex-col sm:flex-row gap-4 items-center">
+          <div onclick="alert('এখানে আপনার ইউটিউব চ্যানেলের আসল ভিডিও ডকুমেন্টারি চালু হবে!')" class="w-full sm:w-64 shrink-0 aspect-video rounded-xl bg-stone-900 flex flex-col items-center justify-center text-white cursor-pointer">
+            <div class="w-12 h-9 bg-red-600 rounded-lg flex items-center justify-center mb-1.5">▶</div>
+            <span class="text-[11px] font-semibold">উৎপাদন ডকুমেন্টারি</span>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-red-600 mb-1">OneAddressBD ইউটিউব ডকুমেন্টারি</div>
+            <h4 class="font-bold text-stone-900 text-sm mb-1">${s.name}-এর পণ্য কোথায় ও কীভাবে তৈরি হয়?</h4>
+            <p class="text-xs text-stone-600 leading-relaxed">অর্ডার করার আগে নিজ চোখে আমাদের টিমের ধারণ করা ভিডিও দেখে নিশ্চিত হোন।</p>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('sellerProductsList').innerHTML = s.products.map((p, i) => `
+        <article class="bg-white rounded-xl border border-stone-200 overflow-hidden flex flex-col justify-between shadow-xs">
+          <div>
+            <div class="relative">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-36 object-cover" />
+              <span class="absolute top-2 left-2 gb-orange text-white text-[11px] font-bold w-6 h-6 rounded-full flex items-center justify-center">${i + 1}</span>
+            </div>
+            <div class="p-3">
+              <h4 class="text-xs sm:text-sm font-bold text-stone-900" data-bn="${i + 1}/ ${p.name}" data-en="${i + 1}. ${p.en || p.name}">${i + 1}/ ${currentLang === "en" ? (p.en || p.name) : p.name}</h4>
+              <div class="text-sm font-bold gb-orange-text mt-1">৳${p.retail}</div>
+              <div class="text-[10px] text-stone-500">পাইকারি: ৳${p.wholesale} (MOQ: ${p.moq})</div>
+            </div>
+          </div>
+          <div class="p-3 pt-0 flex gap-1.5">
+            <button onclick="openOrderModal(${s.id}, ${i})" class="flex-1 py-1.5 rounded-lg border border-[#f58220] text-[#f58220] hover:bg-[#f58220] hover:text-white text-xs font-bold transition cursor-pointer">
+              🛒 Add To Cart
+            </button>
+            <button onclick="alert('এখানে ‘${p.name}’-এর উৎপাদন ভিডিও চালু হবে!')" class="px-2.5 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white text-[11px] font-bold transition cursor-pointer" title="ভিডিও দেখুন">
+              ▶ ভিডিও
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToCategory() { if (activeCatId) openCategory(activeCatId); else showHome(); }
+
+    function openSearchPrompt() {
+      const m = document.getElementById('searchModal');
+      m.classList.replace('hidden', 'flex');
+      const inp = document.getElementById('liveSearchInput');
+      inp.value = '';
+      runLiveSearch();
+      setTimeout(() => inp.focus(), 100);
+    }
+
+    function closeSearchModal() {
+      document.getElementById('searchModal').classList.replace('flex', 'hidden');
+    }
+
+    function runLiveSearch() {
+      const q = document.getElementById('liveSearchInput').value.trim().toLowerCase();
+      const box = document.getElementById('liveSearchResults');
+      if (!q) {
+        box.innerHTML = `<p class="text-stone-400 text-center py-4">সার্চ করতে পণ্যের বা বিক্রেতার নাম লিখুন (যেমন: ঘি, গুড়, বাঁশ, তেল)...</p>`;
+        return;
+      }
+      const matches = [];
+      sellers.forEach(s => {
+        if (s.name.toLowerCase().includes(q) || s.address.toLowerCase().includes(q)) {
+          matches.push({ sellerId: s.id, title: s.name, sub: s.address + " • " + s.products.length + "টি পণ্য", badge: "বিক্রেতা" });
+        }
+        s.products.forEach((p, idx) => {
+          if (p.name.toLowerCase().includes(q) || (p.en && p.en.toLowerCase().includes(q))) {
+            matches.push({
+              sellerId: s.id,
+              title: (currentLang === "en" ? (p.en || p.name) : p.name) + (p.en && currentLang !== "en" ? " — " + p.en : ""),
+              sub: "শপ: " + s.name + " (" + s.address + ") • খুচরা ৳" + p.retail + " | পাইকারি ৳" + p.wholesale,
+              badge: s.name
+            });
+          }
+        });
+      });
+      if (!matches.length) {
+        box.innerHTML = `<p class="text-stone-500 text-center py-4">“${q}” দিয়ে কিছু পাওয়া যায়নি।</p>`;
+        return;
+      }
+      box.innerHTML = `<div class="text-[11px] font-semibold text-stone-500 mb-1.5">মোট ${matches.length}টি ফলাফল (কার কার কাছে আছে):</div>` + matches.map(m => `
+        <button onclick="closeSearchModal(); openSellerShop(${m.sellerId})" class="w-full text-left p-2.5 rounded-lg border border-stone-200 hover:border-[#f58220] hover:bg-orange-50 transition flex items-center justify-between gap-2 cursor-pointer">
+          <div>
+            <div class="font-bold text-stone-900">${m.title}</div>
+            <div class="text-[11px] text-stone-500">${m.sub}</div>
+          </div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-orange-100 text-[#f58220] shrink-0">${m.badge}</span>
+        </button>
+      `).join('');
+    }
+
+    function openOrderModal(sId, pIdx) {
+      const s = sellers.find(x => x.id === sId);
+      const p = s.products[pIdx];
+      currentOrderItem = { seller: s, product: p };
+      document.getElementById('ordProductHeader').textContent = `${p.name} • ${s.name}`;
+      document.getElementById('ordQty').value = 1;
+      document.getElementById('ordType').value = 'retail';
+      updateOrderCalc();
+      document.getElementById('orderModal').classList.replace('hidden', 'flex');
+    }
+    function closeOrderModal() { document.getElementById('orderModal').classList.replace('flex', 'hidden'); }
+
+    function updateOrderCalc() {
+      if (!currentOrderItem) return;
+      const t = document.getElementById('ordType').value;
+      const qty = Math.max(1, parseInt(document.getElementById('ordQty').value) || 1);
+      const unit = t === 'wholesale' ? currentOrderItem.product.wholesale : currentOrderItem.product.retail;
+      const total = unit * qty;
+      const comm = Math.round(total * (t === 'wholesale' ? 0.02 : 0.05));
+      document.getElementById('ordTotal').value = `৳${total}`;
+      document.getElementById('ordCommBox').innerHTML = `মোট: <strong>৳${total}</strong> • স্বচ্ছ কমিশন (${t === 'wholesale' ? '২%' : '৫%'}): <strong>৳${comm}</strong> • বিক্রেতা পাবেন: <strong>৳${total - comm}</strong>`;
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const t = document.getElementById('ordType').value;
+      const qty = Math.max(1, parseInt(document.getElementById('ordQty').value) || 1);
+      const unit = t === 'wholesale' ? currentOrderItem.product.wholesale : currentOrderItem.product.retail;
+      const total = unit * qty;
+      receivedOrders.unshift({
+        id: Math.floor(1000 + Math.random() * 9000),
+        prod: currentOrderItem.product.name,
+        seller: currentOrderItem.seller.name,
+        qty, total,
+        phone: document.getElementById('ordPhone').value.trim()
+      });
+      document.getElementById('topCartBadge').textContent = receivedOrders.length;
+      document.getElementById('bottomCartBadge').textContent = receivedOrders.length;
+      closeOrderModal();
+      openOrdersInbox();
+    }
+
+    function openOrdersInbox() {
+      const box = document.getElementById('ordersListContainer');
+      if (!receivedOrders.length) {
+        box.innerHTML = `<div class="p-8 text-center text-stone-500 bg-stone-50 rounded-xl">আপনার কার্ট খালি। যেকোনো পণ্যে “Add To Cart” ক্লিক করুন।</div>`;
+      } else {
+        box.innerHTML = receivedOrders.map(o => `
+          <div class="p-3 rounded-xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-stone-900">#${o.id} • ${o.prod} (${o.qty}টি)</div>
+              <div class="text-stone-600">${o.seller} • মোট ৳${o.total} • ${o.phone}</div>
+            </div>
+            <button onclick="this.textContent='কনফার্মড ✓'" class="px-3 py-1.5 rounded-lg gb-orange text-white font-bold cursor-pointer">কনফার্ম</button>
+          </div>
+        `).join('');
+      }
+      document.getElementById('ordersInboxModal').classList.replace('hidden', 'flex');
+    }
+    function closeOrdersInbox() { document.getElementById('ordersInboxModal').classList.replace('flex', 'hidden'); }
+    function openMenuModal() { document.getElementById('menuModal').classList.replace('hidden', 'flex'); }
+    function closeMenuModal() { document.getElementById('menuModal').classList.replace('flex', 'hidden'); }
+    function openSellerModal() { document.getElementById('sellerModal').classList.replace('hidden', 'flex'); }
+    function closeSellerModal() { document.getElementById('sellerModal').classList.replace('flex', 'hidden'); }
+
+    function submitNewSeller(e) {
+      e.preventDefault();
+      const catId = document.getElementById('newCat').value;
+      const cat = categories.find(c => c.id === catId);
+      const name = document.getElementById('newSellerName').value.trim();
+      sellers.unshift({
+        id: Date.now(), cat: catId, name, owner: "স্বত্বাধিকারী",
+        address: document.getElementById('newAddress').value.trim(), phone: "01700-000000",
+        organic: "অর্গানিক", badge: "নিবন্ধিত", desc: document.getElementById('newDesc').value.trim(),
+        products: [{ name: name + " স্পেশাল", retail: 300, wholesale: 240, moq: "১০ পিস", discount: "", img: makeThumb(cat.short, cat.bg, "#9a3412", cat.icon) }]
+      });
+      document.getElementById('sellerForm').reset();
+      closeSellerModal();
+      openCategory(catId);
+    }
+
+
+    let currentLang = 'bn';
+    const catEnMap = {
+      "agro": "Agro & Homemade",
+      "poultry": "Poultry & Birds",
+      "handicraft": "Handicrafts",
+      "clothing": "Wholesale Clothing",
+      "shoes": "Footwear & Shoes",
+      "ornaments": "Ornaments",
+      "electronics": "Electronics",
+      "gadgets": "Gadgets",
+      "toys": "Toys",
+      "custom": "Custom Order"
+    };
+
+    function toggleLang() {
+      currentLang = currentLang === 'bn' ? 'en' : 'bn';
+      const isEn = currentLang === 'en';
+      document.getElementById('langToggleBtn').textContent = isEn ? 'বাংলা' : 'EN';
+
+      // Top announcement bar
+      const topBar = document.querySelector('body > div');
+      if (topBar && (topBar.textContent.includes('দেশের সব') || topBar.textContent.includes('Trusted platform'))) {
+        topBar.textContent = isEn
+          ? 'Trusted platform for all wholesale businesses & artisans in Bangladesh — safe escrow & direct sourcing'
+          : 'দেশের সব পাইকারি ব্যবসায়ী ও কারিগরের জন্য বিশ্বস্ত মাধ্যম — আনাচে-কানাচের আসল পণ্যের খোঁজ ও নিরাপদ লেনদেন';
+      }
+
+      // Brand subtitle
+      const sub = document.querySelector('header button > div.text-left > div:first-child');
+      if (sub) sub.textContent = isEn ? 'OneAddress' : 'এক ঠিকানা';
+
+      // Headings & data-en/data-bn
+      document.querySelectorAll('[data-en][data-bn]').forEach(el => {
+        el.textContent = isEn ? el.dataset.en : el.dataset.bn;
+      });
+      document.querySelectorAll('h2, p, button, a, div').forEach(el => {
+        if (el.children.length > 0) return;
+        const t = el.textContent.trim();
+        if (t === 'Featured Categories' || t === 'জনপ্রিয় ক্যাটাগরি') el.textContent = isEn ? 'Featured Categories' : 'জনপ্রিয় ক্যাটাগরি';
+        if (t === 'ক্যাটাগরিতে ক্লিক করে বিক্রেতাদের তালিকা দেখুন' || t === 'Tap a category to browse verified sellers') el.textContent = isEn ? 'Tap a category to browse verified sellers' : 'ক্যাটাগরিতে ক্লিক করে বিক্রেতাদের তালিকা দেখুন';
+        if (t === 'আমাদের যাচাইকৃত বিক্রেতা' || t === 'Our Verified Sellers') el.textContent = isEn ? 'Our Verified Sellers' : 'আমাদের যাচাইকৃত বিক্রেতা';
+        if (t === 'Top Selling Products' || t === 'জনপ্রিয় পণ্যসমূহ') el.textContent = isEn ? 'Top Selling Products' : 'জনপ্রিয় পণ্যসমূহ';
+        if (t === '🛒 Add To Cart' || t === '🛒 কার্টে যোগ করুন') el.textContent = isEn ? '🛒 Add To Cart' : '🛒 কার্টে যোগ করুন';
+        if (t === 'দেশের সব পাইকারি ব্যবসায়ী, কারিগর ও খুচরা ক্রেতার নিরাপদ লেনদেনের মাধ্যম।' || t === 'Safe trading platform connecting wholesalers, artisans & buyers across Bangladesh.') {
+          el.textContent = isEn ? 'Safe trading platform connecting wholesalers, artisans & buyers across Bangladesh.' : 'দেশের সব পাইকারি ব্যবসায়ী, কারিগর ও খুচরা ক্রেতার নিরাপদ লেনদেনের মাধ্যম।';
+        }
+      });
+
+      // Translate Featured Category labels
+      document.querySelectorAll('#featuredCatRow button').forEach((btn, idx) => {
+        const c = categories[idx];
+        const label = btn.querySelector('div:last-child');
+        if (c && label) label.textContent = isEn ? (catEnMap[c.id] || c.short) : c.short;
+      });
+    }
+
+
+    function openCustomReqModal() { document.getElementById('customReqModal').classList.replace('hidden', 'flex'); }
+    function closeCustomReqModal() { document.getElementById('customReqModal').classList.replace('flex', 'hidden'); }
+    function submitCustomReq(e) {
+      e.preventDefault();
+      const t = document.getElementById('cTitle').value.trim();
+      const d = document.getElementById('cDesc').value.trim();
+      const dist = document.getElementById('cDist').value.trim();
+      const box = document.getElementById('customReqList');
+      box.insertAdjacentHTML('afterbegin', `
+        <div class="bg-white rounded-xl border border-orange-300 p-3.5">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-bold text-stone-900">প্রশ্ন: ${t}</span>
+            <span class="text-[10px] text-stone-500">${dist}</span>
+          </div>
+          <p class="text-stone-600 mb-2">${d}</p>
+          <div class="text-[11px] font-semibold text-[#f58220]">অপেক্ষমাণ — সংশ্লিষ্ট পাইকার/কারিগর শীঘ্রই উত্তর দেবেন। (লেনদেন OneAddressBD-এর মাধ্যমে নিরাপদে সম্পন্ন হবে)</div>
+        </div>
+      `);
+      e.target.reset();
+      closeCustomReqModal();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
